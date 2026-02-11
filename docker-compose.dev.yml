@@ -1,0 +1,14 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: payments-app-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: payments-app-db
+    ports:
+      - "127.0.0.1:54321:5432"
+    volumes:
+      - ./storage/docker/db:/var/lib/postgresql/data
